@@ -5,6 +5,18 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.1] - 2027-01-01
+
+### 🐛 Bug Fixes
+
+- **ui:** prevent collapsed More panel from leaving stretched card gap ([77a3fec](https://github.com/souhaiebtar/ewelink-desk/commit/77a3fec09154401a3f3178807b636ce6a3cc757f))
+
+### 🧹 Chores
+
+- **release:** v1.4.1 ([55610e4](https://github.com/souhaiebtar/ewelink-desk/commit/55610e41d0194e473646ad102327528a94e15076))
+
+**Full Changelog**: https://github.com/souhaiebtar/ewelink-desk/compare/v1.4.0...v1.4.1
+
 ## [1.4.0] - 2027-01-01
 
 ### Added
