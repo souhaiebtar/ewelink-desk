@@ -45,11 +45,11 @@ Grab the latest build from the [Releases page](https://github.com/souhaiebtar/ew
 
 ```bash
 # AppImage (portable)
-chmod +x eWeLink-Desk-1.4.0-x86_64.AppImage
-./eWeLink-Desk-1.4.0-x86_64.AppImage
+chmod +x eWeLink-Desk-1.4.1-x86_64.AppImage
+./eWeLink-Desk-1.4.1-x86_64.AppImage
 
 # Debian / Ubuntu
-sudo apt install ./eWeLink-Desk-1.4.0-amd64.deb
+sudo apt install ./eWeLink-Desk-1.4.1-amd64.deb
 ```
 
 Then sign in with your eWeLink email and password. Leave **Region** on **Auto-detect** unless you know your region (`eu`, `us`, `as`, `cn`). See [CHANGELOG.md](CHANGELOG.md) for what's new in each release.
