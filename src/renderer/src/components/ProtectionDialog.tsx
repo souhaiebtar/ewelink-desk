@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { DeviceView, ProtectionLimit, ProtectionLimits, ProtectionRanges } from '../../../shared/types'
 import { formatCurrent, formatPower, formatVoltage } from '../format'
 import { ShieldIcon, XIcon } from '../icons'
@@ -70,13 +70,12 @@ function validateDraft(
 
 export function ProtectionDialog({ device, canEdit, onSave, onClose }: Props) {
   const protection = device.protection
-  const initial = useMemo(
-    () => (protection ? JSON.stringify(toDraft(protection.limits)) : ''),
-    [device.id], // reset only when a different device is opened
-  )
+  const serverKey = protection ? JSON.stringify(toDraft(protection.limits)) : ''
   const [draft, setDraft] = useState<Draft>(() =>
     protection ? toDraft(protection.limits) : ({} as Draft),
   )
+  // baseline tracks the last server-reported settings; a clean editor follows server updates
+  const [baseline, setBaseline] = useState(serverKey)
   const [busy, setBusy] = useState(false)
   const [inlineError, setInlineError] = useState<string | null>(null)
 
@@ -88,9 +87,19 @@ export function ProtectionDialog({ device, canEdit, onSave, onClose }: Props) {
     return () => window.removeEventListener('keydown', onKey)
   }, [onClose])
 
+  // If the device's protection values arrive/update while the dialog is open and the
+  // user hasn't edited anything, refresh the draft (prevents stale values on quick reopen).
+  useEffect(() => {
+    if (!protection) return
+    const nextLimits = protection.limits
+    setDraft((prev) => (JSON.stringify(prev) === baseline ? toDraft(nextLimits) : prev))
+    setBaseline(serverKey)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [serverKey])
+
   if (!protection) return null
 
-  const dirty = JSON.stringify(draft) !== initial
+  const dirty = JSON.stringify(draft) !== baseline
   const { error: validationError, limits: parsedLimits } = validateDraft(draft, protection.ranges)
   const pending = busy || device.protectionPending
   const canSave = canEdit && dirty && !validationError && !pending && !!parsedLimits
