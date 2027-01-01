@@ -1,0 +1,50 @@
+{
+  "name": "ewelink-desk",
+  "productName": "eWeLink Desk",
+  "version": "1.4.0",
+  "description": "Local-first desktop controller for eWeLink / SONOFF plugs with cloud fallback, live wattage and power history",
+  "main": "./out/main/index.js",
+  "author": {
+    "name": "souhaiebtar",
+    "email": "souhaiebtar@users.noreply.github.com"
+  },
+  "license": "MIT",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "start": "electron-vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json",
+    "test": "vitest run",
+    "probe:lan": "tsx scripts/probe-lan.ts",
+    "pack": "npm run build && electron-builder --linux --dir",
+    "dist": "npm run build && electron-builder --linux"
+  },
+  "dependencies": {
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/ws": "^8.18.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "electron": "^45.0.0",
+    "electron-builder": "^26.18.0",
+    "electron-vite": "^6.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsx": "^4.23.18",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  },
+  "homepage": "https://github.com/souhaiebtar/ewelink-desk#readme",
+  "desktopName": "ewelink-desk.desktop",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/souhaiebtar/ewelink-desk.git"
+  },
+  "bugs": {
+    "url": "https://github.com/souhaiebtar/ewelink-desk/issues"
+  }
+}

@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Typecheck, tests, build & Electron e2e
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Ensure Electron binary
+        run: test -d node_modules/electron/dist || node node_modules/electron/install.js
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Unit and integration tests
+        run: npm test
+
+      - name: Build
+        run: npm run build
+
+      - name: Install Electron runtime libraries and Xvfb
+        run: |
+          sudo apt-get update
+          for pkg in xvfb libnss3 libatk1.0-0 libatk1.0-0t64 libatk-bridge2.0-0 libatk-bridge2.0-0t64 libcups2 libcups2t64 libdrm2 libgbm1 libgtk-3-0 libgtk-3-0t64 libasound2t64 libasound2 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libxss1 libxtst6; do
+            sudo apt-get install -y "$pkg" || true
+          done
+
+      - name: Electron e2e (mock cloud + mock plug)
+        run: xvfb-run -a --server-args="-screen 0 1280x900x24" npx tsx scripts/e2e-mock.ts
+
+      - name: Upload e2e screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-screenshots
+          path: /tmp/ewdesk-shots/*.png
+          if-no-files-found: ignore
+          retention-days: 7
