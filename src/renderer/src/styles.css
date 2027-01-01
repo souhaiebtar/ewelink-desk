@@ -1050,7 +1050,8 @@ button {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
   gap: 16px;
-  align-items: stretch;
+  /* content-height cards: expanding/collapsing More on one card never leaves gaps in its neighbours */
+  align-items: start;
 }
 
 .empty-state {

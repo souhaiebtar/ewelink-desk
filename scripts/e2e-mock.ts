@@ -355,6 +355,9 @@ async function main(): Promise<void> {
       'details panel hidden initially',
     )
     assert((await cdp.text('.more-btn')).trim().startsWith('More'), 'More button shown')
+    const cardHeightBefore = await cdp.eval<number>(
+      `document.querySelector('.device-card').getBoundingClientRect().height`,
+    )
     await cdp.eval(`document.querySelector('.more-btn').click()`)
     await cdp.waitFor(
       `!!document.querySelector('.details-panel') &&
@@ -376,6 +379,10 @@ async function main(): Promise<void> {
       'panel shows connection and device info',
     )
     assert((await cdp.text('.more-btn')).trim().startsWith('Less'), 'button now shows Less')
+    const cardHeightOpen = await cdp.eval<number>(
+      `document.querySelector('.device-card').getBoundingClientRect().height`,
+    )
+    assert(cardHeightOpen > cardHeightBefore + 80, 'opening More grows only the card content')
     // the opened panel scrolls into view so current voltage is visible immediately
     await cdp.waitFor(
       `(() => { const r = document.querySelector('.details-panel')?.getBoundingClientRect(); return !!r && r.bottom <= window.innerHeight + 2 && r.top >= 0 })()`,
@@ -389,7 +396,14 @@ async function main(): Promise<void> {
        document.querySelector('.more-btn').getAttribute('aria-expanded') === 'false'`,
       'More details panel closed',
     )
-    console.log('✓ More button expands live current voltage and device details, then collapses')
+    const cardHeightAfter = await cdp.eval<number>(
+      `document.querySelector('.device-card').getBoundingClientRect().height`,
+    )
+    assert(
+      Math.abs(cardHeightAfter - cardHeightBefore) <= 2,
+      `collapsed card returns to its content height (${cardHeightBefore} -> ${cardHeightAfter})`,
+    )
+    console.log('✓ More button expands live current voltage and device details, then collapses to original height')
 
     // Protection: per-device min/max power, voltage and current in a focused modal
     assert((await cdp.text('.protect-btn')).trim().startsWith('Protect'), 'Protect button shown')
