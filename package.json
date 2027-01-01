@@ -16,8 +16,8 @@
     "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json",
     "test": "vitest run",
     "probe:lan": "tsx scripts/probe-lan.ts",
-    "pack": "npm run build && electron-builder --linux --dir",
-    "dist": "npm run build && electron-builder --linux"
+    "pack": "npm run build && electron-builder --linux --dir --publish never",
+    "dist": "npm run build && electron-builder --linux --publish never"
   },
   "dependencies": {
     "ws": "^8.23.4"

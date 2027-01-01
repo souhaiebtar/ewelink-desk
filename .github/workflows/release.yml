@@ -65,7 +65,7 @@ jobs:
         run: xvfb-run -a --server-args="-screen 0 1280x900x24" npx tsx scripts/e2e-mock.ts
 
       - name: Package Linux artifacts (AppImage + deb)
-        run: npx electron-builder --linux
+        run: npx electron-builder --linux --publish never
 
       - name: Generate checksums
         run: |
